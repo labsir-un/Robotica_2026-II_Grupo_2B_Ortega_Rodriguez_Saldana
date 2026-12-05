@@ -153,40 +153,111 @@ La rutina fue desarrollada en el lenguaje **SPEL+**, propio del entorno de progr
 
 #### Inicialización del manipulador
 
-En la función `main()` se habilitan los motores, se configuran la velocidad y la aceleración, se selecciona la herramienta correspondiente a la ventosa y se establece el estado inicial de la salida digital `DO_09`. Adicionalmente, se utiliza la instrucción `Home` para garantizar que la rutina comience y finalice en la misma postura de referencia.
+En la función `main()` se habilitan los motores, se configuran la velocidad y la aceleración, se selecciona la herramienta correspondiente a la ventosa y se establece el estado inicial de la salida digital `DO_09`.
 
-#### Definición de la cubeta
+Adicionalmente, se utiliza la instrucción `Home` para que la rutina comience y finalice en la misma postura de referencia.
 
-Para evitar la enseñanza individual de las 30 posiciones de la cubeta, se empleó la instrucción:
+#### Definición de la cubeta y puntos de referencia
+
+Para evitar la enseñanza individual de las 30 posiciones de la cubeta, se empleó la instrucción `Pallet`, la cual permite generar una distribución matricial de posiciones a partir de tres puntos de referencia.
 
 ```vb
 Pallet 1, Origen, PointX, PointY, 6, 5
 ```
 
-Esta instrucción permite generar una distribución de 6 columnas y 5 filas a partir de tres puntos de referencia. De esta manera, cada casilla puede identificarse mediante un número entero entre 1 y 30, facilitando la programación de la trayectoria y permitiendo modificar la ubicación de la cubeta mediante sus puntos de referencia.
+Los parámetros utilizados en esta instrucción se describen a continuación:
+
+| Parámetro | Descripción |
+|---|---|
+| `1` | Identificador del Pallet generado. |
+| `Origen` | Punto correspondiente a la primera casilla de la cubeta, desde el cual se define la distribución de las demás posiciones. |
+| `PointX` | Punto correspondiente a la última casilla de la primera fila. Define la dirección y extensión de las columnas. |
+| `PointY` | Punto correspondiente a la última casilla de la primera columna. Define la dirección y extensión de las filas. |
+| `6` | Número de columnas de la cubeta. |
+| `5` | Número de filas de la cubeta. |
+
+A partir de estos tres puntos, el software determina las separaciones entre las casillas y calcula las coordenadas de las 30 posiciones. De esta manera, no es necesario introducir manualmente las distancias entre los huevos ni enseñar cada una de las posiciones de forma independiente.
+
+La siguiente imagen muestra los tres puntos de referencia registrados en el archivo de puntos `robot1.pts` mediante el Administrador de robot.
+
+![Puntos de referencia de la cubeta](images/points.jpeg)
+
+*Figura. Definición de los puntos Origen, PointX y PointY en EPSON RC+ 7.0.*
+
+#### Determinación experimental de los puntos
+
+Durante la implementación física de la rutina, los puntos de referencia se definieron experimentalmente una vez ubicada la cubeta dentro del espacio de trabajo del manipulador.
+
+Para ello, se utilizó la herramienta `Mover y enseñar (Jog & Teach)` del Administrador de robot, la cual permite realizar desplazamientos manuales del efector final y registrar sus coordenadas.
+
+![Herramienta Jog and Teach](images/jogandteach.jpeg)
+
+*Figura. Interfaz de movimiento manual y enseñanza de puntos en EPSON RC+ 7.0.*
+
+El procedimiento empleado consistió en:
+
+1. Ubicar la cubeta de huevos dentro del espacio de trabajo del robot.
+2. Seleccionar la herramienta correspondiente a la ventosa (`Tool 1`).
+3. Desplazar manualmente la ventosa hasta la primera casilla de la cubeta, ajustando su posición y altura.
+4. Registrar la posición mediante la opción `Enseñar`, asignándole la etiqueta `Origen`.
+5. Repetir el procedimiento para la última casilla de la primera fila, registrando el punto `PointX`.
+6. Realizar el mismo procedimiento para la última casilla de la primera columna, registrando el punto `PointY`.
+7. Guardar los puntos y verificar que las posiciones generadas mediante `Pallet` coincidan con la distribución física de la cubeta.
+
+Este método permite adaptar la rutina a diferentes ubicaciones y orientaciones de la cubeta sin modificar la secuencia de movimientos programada. En caso de cambiar su posición, basta con actualizar los tres puntos de referencia y verificar nuevamente la trayectoria.
 
 #### Generación de la trayectoria
 
-Se definió un arreglo denominado `ruta`, compuesto por 30 elementos, que almacena el orden en el cual deben visitarse las casillas de la cubeta. La secuencia corresponde a un recorrido cerrado del caballo de ajedrez, en el cual cada desplazamiento comprende dos casillas en una dirección y una en la dirección perpendicular.
+Se definió un arreglo denominado `ruta`, compuesto por 30 elementos, que almacena el orden en el cual deben visitarse las casillas de la cubeta.
+
+La secuencia corresponde a un recorrido cerrado del caballo de ajedrez, en el cual cada desplazamiento comprende dos casillas en una dirección y una casilla en la dirección perpendicular.
 
 El huevo A comienza en la casilla 1, mientras que el huevo B comienza en la casilla 30, correspondiente al índice 13 del mismo arreglo. Mediante un ciclo `For` se realizan 29 desplazamientos para cada huevo, alternando sus movimientos.
 
-Para el huevo B se implementó una condición que permite regresar al primer elemento del arreglo cuando se alcanza el último. De esta forma, ambos huevos utilizan la misma trayectoria con diferentes posiciones iniciales, visitando las 30 casillas sin ocupar simultáneamente una misma posición.
+Para el huevo B se implementó una condición que permite regresar al primer elemento del arreglo cuando se alcanza el último.
+
+```vb
+siguienteB = j + 1
+
+If siguienteB = 30 Then
+    siguienteB = 0
+EndIf
+```
+
+De esta forma, ambos huevos utilizan la misma trayectoria con diferentes posiciones iniciales, visitando las 30 casillas de la cubeta sin ocupar simultáneamente una misma posición.
 
 #### Ejecución de los movimientos
 
 La función `MoverHuevo()` recibe como parámetros la casilla de origen y la casilla de destino. Para cada desplazamiento se ejecuta la siguiente secuencia:
 
-1. Posicionamiento de la ventosa sobre la casilla de origen mediante la instrucción `Jump`.
+1. Posicionamiento de la ventosa en la casilla de origen mediante la instrucción `Jump`.
 2. Activación de la salida digital `DO_09` para sujetar el huevo.
 3. Tiempo de espera de un segundo para permitir la sujeción.
 4. Transporte del huevo hacia la casilla de destino mediante `Jump`.
 5. Desactivación de la salida digital para liberar el huevo.
 6. Tiempo de espera de un segundo antes de continuar con el siguiente movimiento.
 
-El uso de la instrucción `Jump` facilita los movimientos de retiro, desplazamiento y aproximación vertical, adecuados para las operaciones de recogida y depósito de los huevos.
+```vb
+Function MoverHuevo(inicio As Integer, destino As Integer)
 
-En total, la rutina ejecuta 58 operaciones de traslado, correspondientes a los 29 desplazamientos de cada huevo, y finaliza retornando el manipulador a su posición `Home`.
+    Jump Pallet(1, inicio)
+
+    On DO_09
+    Wait 1
+
+    Jump Pallet(1, destino)
+
+    Off DO_09
+    Wait 1
+
+Fend
+```
+
+El uso de la instrucción `Jump` permite realizar movimientos de retiro vertical, desplazamiento hacia la posición de destino y aproximación vertical, adecuados para las operaciones de recogida y depósito de los huevos.
+
+La activación y desactivación de la ventosa se realiza directamente desde el programa mediante la salida digital `DO_09`, de manera sincronizada con los movimientos del manipulador.
+
+En total, la rutina ejecuta 58 operaciones de traslado, correspondientes a los 29 desplazamientos de cada huevo, permitiendo que ambos visiten las 30 posiciones de la cubeta. Finalmente, el manipulador retorna a su posición `Home`, dando por terminado el recorrido.
 
 #### Anexos
 
@@ -196,6 +267,7 @@ A continuación, se adjuntan el código fuente de la rutina y el proyecto comple
 |---|---|
 | [Main.prg](Codigo/Main.prg) | Código fuente de la rutina implementada en lenguaje SPEL+. |
 | [Junior_01.rar](Codigo/Junior_01.rar) | Proyecto completo de EPSON RC+ 7.0, que incluye los archivos necesarios para su apertura y simulación. |
+
 
 #### Referencias
 
