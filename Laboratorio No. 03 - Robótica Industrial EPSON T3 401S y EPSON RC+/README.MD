@@ -4,6 +4,43 @@ Para observar el resultado final del laboratorio y su implementación en el robo
 
 ## 1. Cuadro Comparativo Robots
 
+Los manipuladores industriales Motoman MH6, ABB IRB140 y Epson T3-401S presentan diferencias en su configuración mecánica, capacidad de carga, alcance y movilidad. Estas características determinan su desempeño y las aplicaciones industriales para las cuales resultan más adecuados.
+
+En la siguiente tabla se comparan sus principales especificaciones técnicas, de acuerdo con la documentación de sus fabricantes.
+
+| Característica | Motoman MH6 | ABB IRB140 | Epson T3-401S |
+|---|---|---|---|
+| Fabricante | Yaskawa Motoman | ABB | Epson |
+| Tipo de robot | Antropomórfico | Antropomórfico | SCARA |
+| Grados de libertad | 6 | 6 | 4 |
+| Configuración cinemática | R-R-R-R-R-R | R-R-R-R-R-R | R-R-P-R |
+| Carga máxima | 6 kg | 6 kg | 3 kg |
+| Alcance horizontal máximo | 1422 mm | 810 mm | 400 mm |
+| Repetibilidad de posición | ±0.08 mm | 0.03 mm | ±0.02 mm |
+| Masa del manipulador | 130 kg | 98 kg | 16 kg |
+| Espacio de trabajo | Tridimensional de amplio alcance | Tridimensional compacto | Predominantemente cilíndrico, con límites articulares |
+| Velocidad máxima de los ejes | J1: 220 °/s; J2: 200 °/s; J3: 220 °/s; J4: 410 °/s; J5: 410 °/s; J6: 610 °/s | J1: 200 °/s; J2: 200 °/s; J3: 260 °/s; J4: 360 °/s; J5: 360 °/s; J6: 450 °/s | J1 y J2: 3700 mm/s (movimiento combinado); J3: 1000 mm/s; J4: 2600 °/s |
+| Tipo de montaje | Piso, pared o techo | Piso, pared o techo | Mesa o superficie horizontal |
+| Controlador de referencia | DX100 | IRC5 | Controlador integrado |
+| Lenguaje de programación | INFORM | RAPID | SPEL+ |
+| Software del fabricante | MotoSim | RobotStudio | Epson RC+ 7.0 |
+| Orientación del efector final | Rotación alrededor de los tres ejes | Rotación alrededor de los tres ejes | Rotación alrededor del eje vertical |
+| Aplicaciones típicas | Soldadura, manipulación de materiales, ensamblaje y alimentación de máquinas | Ensamblaje, manipulación de piezas, empaquetado y atención de máquinas | Pick and Place, clasificación, ensamblaje y manipulación de objetos livianos |
+| Principal ventaja | Mayor alcance y flexibilidad de movimiento | Equilibrio entre repetibilidad, capacidad de carga y movilidad | Alta repetibilidad, velocidad y diseño compacto |
+| Principal limitación | Mayor masa y espacio requerido para su instalación | Menor alcance respecto al Motoman MH6 | Menor alcance, capacidad de carga y libertad de orientación |
+
+**Nota:** R representa una articulación rotacional y P una articulación prismática. Las velocidades indicadas corresponden a las especificaciones máximas de cada fabricante. No se pueden comparar directamente todas ellas, debido a las diferencias entre las configuraciones cinemáticas y las unidades de medida empleadas.
+
+#### Análisis comparativo
+
+Los manipuladores Motoman MH6 y ABB IRB140 poseen seis grados de libertad, lo que les permite controlar tanto la posición como la orientación del efector final en el espacio tridimensional. Esta característica les proporciona mayor versatilidad para desarrollar tareas que requieren diferentes ángulos de aproximación, como la soldadura, el ensamblaje y la manipulación de piezas.
+
+El Motoman MH6 destaca por su mayor alcance horizontal, mientras que el ABB IRB140 presenta una estructura más compacta y una menor desviación de posicionamiento repetitivo según las fichas técnicas consultadas.
+
+Por otra parte, el Epson T3-401S posee cuatro grados de libertad, distribuidos en tres articulaciones rotacionales y una prismática. Su configuración SCARA favorece los movimientos rápidos en el plano XY, los desplazamientos verticales y la rotación de la herramienta alrededor del eje Z.
+
+Para la aplicación desarrollada en este laboratorio, el Epson T3-401S resulta adecuado, ya que la manipulación de los huevos requiere principalmente desplazamientos horizontales entre las casillas de la cubeta y movimientos verticales para su recogida y depósito. Por lo tanto, no se requieren los seis grados de libertad de un robot antropomórfico, sino una buena repetibilidad y un movimiento controlado de la ventosa.
+
 ## 2. Configuración de la posición Home
 
 En el Epson T3-401S, la posición `Home` es una postura de reposo definida por el usuario. Para configurarla en Epson RC+, se lleva el robot a la postura deseada mediante `Jog & Teach`. Luego, en `Robot Manager → Home Config`, la opción `Read Current Position` permite registrar la posición de las cuatro articulaciones (J1, J2, J3 y J4) en pulsos de encoder.
@@ -63,3 +100,9 @@ Con la conexión establecida, la opción `Build` compila el programa en SPEL+ y 
 ![Diagrama de Flujo](images/RutinaScara.png)
 ## 9. Plano de Planta
 ## 10. Código de Rutina
+
+#### Referencias
+
+- [Yaskawa Motoman MH6 – Ficha técnica](https://pdf.directindustry.com/pdf/yaskawa-europe-gmbh/mh6-enpdf/14473-229957.html)
+- [ABB IRB140 – Ficha técnica](https://library.e.abb.com/public/7a042a12d98d4e8ca8ff1bfe28597020/IRB%20140_Datasheet_US%20Letter.pdf)
+- [Epson T3-401S – Ficha técnica](https://download.epson.com.sg/product_brochures/industrial_robot/ESD/Epson_Robot_T3_Dec2019-v1.pdf)
