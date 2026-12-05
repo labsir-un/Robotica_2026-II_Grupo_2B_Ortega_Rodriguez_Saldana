@@ -46,6 +46,59 @@ La siguiente tabla se completará con las lecturas del robot real en la postura 
 
 ## 3. Movimiento Manuales
 ## 4. Niveles de Velocidad
+
+Epson RC+ 7.0 permite modificar la velocidad de los movimientos manuales del manipulador mediante el Administrador de robot (`Robot Manager`). Esta configuración facilita tanto los desplazamientos generales dentro del espacio de trabajo como el ajuste preciso de la posición del efector final.
+
+#### Niveles de velocidad disponibles
+
+| Nivel | Identificación en Epson RC+ | Descripción | Aplicación |
+|---|---|---|---|
+| Baja | `Low / Baja` | Permite realizar movimientos a velocidad reducida, facilitando el control de la posición del robot. | Enseñanza de puntos, aproximación a objetos y ajuste de la posición de la ventosa. |
+| Alta | `High / Alta` | Permite realizar desplazamientos manuales a una velocidad superior. | Recorridos entre puntos alejados y desplazamientos en espacios libres de obstáculos. |
+
+Por defecto, al iniciar Epson RC+ y acceder a la ventana `Mover y enseñar (Jog & Teach)`, la velocidad se encuentra configurada en el nivel bajo.
+
+#### Configuración y cambio del nivel de velocidad
+
+Para modificar la velocidad de los movimientos manuales se realiza el siguiente procedimiento:
+
+1. Acceder al Administrador de robot (`Robot Manager`).
+2. Desde el `Panel de control`, verificar las condiciones de seguridad y habilitar los motores mediante `MOTOR ON`.
+3. Acceder a la pestaña `Mover y enseñar (Jog & Teach)`.
+4. Localizar el menú desplegable `Velocidad`, ubicado junto al selector del modo de movimiento.
+5. Seleccionar el nivel `Baja` o `Alta`, según el desplazamiento que se desea realizar.
+6. Accionar los botones correspondientes a la dirección de movimiento deseada.
+
+El nivel establecido se identifica directamente mediante el valor mostrado en el menú desplegable `Velocidad`.
+
+#### Modos de potencia del manipulador
+
+Adicionalmente, desde el panel de control es posible configurar el modo de potencia del robot.
+
+![Panel de control Epson RC+](images/panel.jpeg)
+
+| Modo | Descripción |
+|---|---|
+| `POWER LOW` | Limita la velocidad y el desempeño del sistema de servomotores. Se utiliza principalmente durante las pruebas y verificaciones iniciales. |
+| `POWER HIGH` | Permite operar el manipulador con las capacidades de movimiento correspondientes al modo de alta potencia, respetando los límites y parámetros configurados. |
+
+El modo de potencia seleccionado se identifica en la parte superior derecha del panel de control, mediante el indicador `Potencia: BAJA` o `Potencia: ALTA`.
+
+Es importante aclarar que los niveles de potencia no equivalen a los niveles de velocidad manual. Los desplazamientos realizados mediante `Jog & Teach` se ejecutan en modo de baja potencia, independientemente de la velocidad manual seleccionada.
+
+#### Configuración de la distancia de movimiento
+
+Epson RC+ también permite establecer la magnitud del desplazamiento realizado al accionar los botones de movimiento manual.
+
+| Configuración | Desplazamiento predeterminado | Descripción |
+|---|---|---|
+| Continuo | Variable | El robot se desplaza mientras se mantiene presionado el botón. |
+| Largo | 10 mm o 10° | Permite realizar desplazamientos por incrementos grandes. |
+| Medio | 1 mm o 1° | Permite realizar ajustes intermedios de posición. |
+| Corto | 0.1 mm o 0.1° | Permite realizar ajustes finos de posición y orientación. |
+
+Estos incrementos pueden modificarse desde la interfaz y sus unidades dependen del eje seleccionado.
+
 ## 5. Programación, comunicación y ejecución de movimientos en Epson RC+ 7.0
 
 Epson RC+ 7.0 es el entorno de desarrollo utilizado para programar el robot SCARA Epson T3-401S. Desde el computador se escribe la rutina, se configuran los puntos de trabajo y se supervisa la ejecución. El simulador permite observar el recorrido en un modelo virtual. Al trabajar con el robot físico, su controlador integrado ejecuta el programa y coordina el movimiento de las cuatro articulaciones.
