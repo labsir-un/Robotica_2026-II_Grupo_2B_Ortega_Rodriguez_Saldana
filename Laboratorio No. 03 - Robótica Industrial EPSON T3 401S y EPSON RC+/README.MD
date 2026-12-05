@@ -136,7 +136,72 @@ Con la conexión establecida, la opción `Build` compila el programa en SPEL+ y 
 4. **Accionamiento de la ventosa.** En el punto de recogida, el programa activa `DO_09` para sujetar el huevo. Tras transportarlo a la casilla de destino, desactiva la salida para liberarlo y retira la herramienta antes del siguiente movimiento.
 
 ## 6. Cuadro Comparativo - Entornos de Programación
-## 7. Configuración E/S Digitales
+## 7. Configuración de Entradas y Salidas Digitales
+
+EPSON RC+ 7.0 permite configurar y supervisar las entradas y salidas digitales del controlador del manipulador. Estas señales permiten establecer una comunicación entre el robot y dispositivos externos, como sensores, electroválvulas y actuadores.
+
+Para esta práctica, se utilizaron las señales digitales disponibles en el controlador integrado del EPSON T3-401S para controlar la activación y desactivación de la ventosa durante la rutina de movimiento.
+
+#### Asignación de entradas y salidas digitales
+
+Se definieron las etiquetas `DI_09` y `DO_09`, correspondientes al bit 9 de las entradas y salidas digitales, respectivamente.
+
+| Señal | Bit | Tipo | Función en el laboratorio |
+|---|---:|---|---|
+| `DI_09` | 9 | Entrada digital | Entrada disponible para recibir una señal externa. No se utiliza en la rutina implementada. |
+| `DO_09` | 9 | Salida digital | Control de la activación y desactivación de la ventosa. |
+
+La asignación de etiquetas permite identificar las señales mediante nombres dentro del código, facilitando su programación y evitando tener que referenciar directamente el número de bit.
+
+#### Monitor de entradas y salidas
+
+El monitor de E/S (`I/O Monitor`) de EPSON RC+ 7.0 permite visualizar el estado lógico de las entradas y salidas digitales, así como identificar las etiquetas asignadas a cada una.
+
+![Monitor de entradas y salidas digitales](images/ES.jpeg)
+
+*Figura. Monitor de entradas y salidas digitales de EPSON RC+ 7.0.*
+
+En la interfaz se presentan dos paneles: el izquierdo corresponde a las entradas digitales y el derecho a las salidas digitales. Cada señal cuenta con un indicador que permite identificar su estado.
+
+| Indicador | Estado lógico | Descripción |
+|---|---:|---|
+| Círculo verde | 1 | Señal activa (ON). |
+| Círculo blanco | 0 | Señal inactiva (OFF). |
+
+Adicionalmente, el monitor permite visualizar señales propias del controlador, entre las cuales se encuentran:
+
+| Señal | Descripción |
+|---|---|
+| `Ready` | Controlador preparado para operar. |
+| `Running` | Programa en ejecución. |
+| `Paused` | Ejecución del programa pausada. |
+| `Error` | Presencia de un error en el controlador. |
+| `Warning` | Presencia de una advertencia. |
+| `EStopOff` | Parada de emergencia no activa. |
+
+La imagen corresponde al modo de E/S virtual, que permite observar el comportamiento lógico de las señales durante la simulación sin requerir la conexión física de los dispositivos externos.
+
+#### Control de las salidas digitales mediante SPEL+
+
+Para controlar la ventosa desde el programa se utilizaron las instrucciones `On` y `Off`, propias del lenguaje SPEL+.
+
+```vb
+On DO_09
+Wait 1
+
+Off DO_09
+Wait 1
+```
+
+| Instrucción | Función |
+|---|---|
+| `On DO_09` | Activa la salida digital para realizar la sujeción del huevo. |
+| `Off DO_09` | Desactiva la salida digital para liberar el huevo. |
+| `Wait 1` | Introduce un tiempo de espera de un segundo para permitir la sujeción o liberación. |
+
+Al comienzo de la rutina se establece la salida `DO_09` en estado inactivo. Posteriormente, esta señal se activa cuando el manipulador alcanza la casilla de origen y se desactiva cuando llega a la casilla de destino. Es importante meniconar que la lógica está invertida.
+
+
 ## 8. Diagrama de Flujo: Rutina de Movimiento
 ![Diagrama de Flujo](images/RutinaScara.png)
 ## 9. Plano de Planta
