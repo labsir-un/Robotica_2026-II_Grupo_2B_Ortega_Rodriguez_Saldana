@@ -29,18 +29,6 @@ En la siguiente tabla se comparan sus principales especificaciones técnicas, de
 | Principal ventaja | Mayor alcance y flexibilidad de movimiento | Equilibrio entre repetibilidad, capacidad de carga y movilidad | Alta repetibilidad, velocidad y diseño compacto |
 | Principal limitación | Mayor masa y espacio requerido para su instalación | Menor alcance respecto al Motoman MH6 | Menor alcance, capacidad de carga y libertad de orientación |
 
-**Nota:** R representa una articulación rotacional y P una articulación prismática. Las velocidades indicadas corresponden a las especificaciones máximas de cada fabricante. No se pueden comparar directamente todas ellas, debido a las diferencias entre las configuraciones cinemáticas y las unidades de medida empleadas.
-
-#### Análisis comparativo
-
-Los manipuladores Motoman MH6 y ABB IRB140 poseen seis grados de libertad, lo que les permite controlar tanto la posición como la orientación del efector final en el espacio tridimensional. Esta característica les proporciona mayor versatilidad para desarrollar tareas que requieren diferentes ángulos de aproximación, como la soldadura, el ensamblaje y la manipulación de piezas.
-
-El Motoman MH6 destaca por su mayor alcance horizontal, mientras que el ABB IRB140 presenta una estructura más compacta y una menor desviación de posicionamiento repetitivo según las fichas técnicas consultadas.
-
-Por otra parte, el Epson T3-401S posee cuatro grados de libertad, distribuidos en tres articulaciones rotacionales y una prismática. Su configuración SCARA favorece los movimientos rápidos en el plano XY, los desplazamientos verticales y la rotación de la herramienta alrededor del eje Z.
-
-Para la aplicación desarrollada en este laboratorio, el Epson T3-401S resulta adecuado, ya que la manipulación de los huevos requiere principalmente desplazamientos horizontales entre las casillas de la cubeta y movimientos verticales para su recogida y depósito. Por lo tanto, no se requieren los seis grados de libertad de un robot antropomórfico, sino una buena repetibilidad y un movimiento controlado de la ventosa.
-
 ## 2. Configuración de la posición Home
 
 En el Epson T3-401S, la posición `Home` es una postura de reposo definida por el usuario. Para configurarla en Epson RC+, se lleva el robot a la postura deseada mediante `Jog & Teach`. Luego, en `Robot Manager → Home Config`, la opción `Read Current Position` permite registrar la posición de las cuatro articulaciones (J1, J2, J3 y J4) en pulsos de encoder.
