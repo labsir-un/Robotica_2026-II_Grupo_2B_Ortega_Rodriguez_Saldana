@@ -140,7 +140,62 @@ Con la conexión establecida, la opción `Build` compila el programa en SPEL+ y 
 ## 8. Diagrama de Flujo: Rutina de Movimiento
 ![Diagrama de Flujo](images/RutinaScara.png)
 ## 9. Plano de Planta
+
 ## 10. Código de Rutina
+
+La rutina fue desarrollada en el lenguaje **SPEL+**, propio del entorno de programación EPSON RC+ 7.0. El código se organizó en tres funciones principales, con el propósito de facilitar su comprensión, evitar la repetición de instrucciones y permitir la ejecución ordenada de los movimientos del manipulador.
+
+| Función | Descripción |
+|---|---|
+| `main()` | Inicializa el manipulador, configura los parámetros de movimiento y ejecuta la rutina principal. |
+| `Palletized()` | Define la distribución de la cubeta, almacena la trayectoria y coordina el movimiento alternado de los huevos. |
+| `MoverHuevo()` | Ejecuta la recogida, transporte y liberación de un huevo entre dos casillas. |
+
+#### Inicialización del manipulador
+
+En la función `main()` se habilitan los motores, se configuran la velocidad y la aceleración, se selecciona la herramienta correspondiente a la ventosa y se establece el estado inicial de la salida digital `DO_09`. Adicionalmente, se utiliza la instrucción `Home` para garantizar que la rutina comience y finalice en la misma postura de referencia.
+
+#### Definición de la cubeta
+
+Para evitar la enseñanza individual de las 30 posiciones de la cubeta, se empleó la instrucción:
+
+```vb
+Pallet 1, Origen, PointX, PointY, 6, 5
+```
+
+Esta instrucción permite generar una distribución de 6 columnas y 5 filas a partir de tres puntos de referencia. De esta manera, cada casilla puede identificarse mediante un número entero entre 1 y 30, facilitando la programación de la trayectoria y permitiendo modificar la ubicación de la cubeta mediante sus puntos de referencia.
+
+#### Generación de la trayectoria
+
+Se definió un arreglo denominado `ruta`, compuesto por 30 elementos, que almacena el orden en el cual deben visitarse las casillas de la cubeta. La secuencia corresponde a un recorrido cerrado del caballo de ajedrez, en el cual cada desplazamiento comprende dos casillas en una dirección y una en la dirección perpendicular.
+
+El huevo A comienza en la casilla 1, mientras que el huevo B comienza en la casilla 30, correspondiente al índice 13 del mismo arreglo. Mediante un ciclo `For` se realizan 29 desplazamientos para cada huevo, alternando sus movimientos.
+
+Para el huevo B se implementó una condición que permite regresar al primer elemento del arreglo cuando se alcanza el último. De esta forma, ambos huevos utilizan la misma trayectoria con diferentes posiciones iniciales, visitando las 30 casillas sin ocupar simultáneamente una misma posición.
+
+#### Ejecución de los movimientos
+
+La función `MoverHuevo()` recibe como parámetros la casilla de origen y la casilla de destino. Para cada desplazamiento se ejecuta la siguiente secuencia:
+
+1. Posicionamiento de la ventosa sobre la casilla de origen mediante la instrucción `Jump`.
+2. Activación de la salida digital `DO_09` para sujetar el huevo.
+3. Tiempo de espera de un segundo para permitir la sujeción.
+4. Transporte del huevo hacia la casilla de destino mediante `Jump`.
+5. Desactivación de la salida digital para liberar el huevo.
+6. Tiempo de espera de un segundo antes de continuar con el siguiente movimiento.
+
+El uso de la instrucción `Jump` facilita los movimientos de retiro, desplazamiento y aproximación vertical, adecuados para las operaciones de recogida y depósito de los huevos.
+
+En total, la rutina ejecuta 58 operaciones de traslado, correspondientes a los 29 desplazamientos de cada huevo, y finaliza retornando el manipulador a su posición `Home`.
+
+#### Anexos
+
+A continuación, se adjuntan el código fuente de la rutina y el proyecto completo desarrollado en EPSON RC+ 7.0.
+
+| Archivo | Descripción |
+|---|---|
+| [Main.prg](Codigo/Main.prg) | Código fuente de la rutina implementada en lenguaje SPEL+. |
+| [Junior_01.rar](Codigo/Junior_01.rar) | Proyecto completo de EPSON RC+ 7.0, que incluye los archivos necesarios para su apertura y simulación. |
 
 #### Referencias
 
