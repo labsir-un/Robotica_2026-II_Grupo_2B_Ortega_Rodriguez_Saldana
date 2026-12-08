@@ -45,6 +45,81 @@ La siguiente tabla se completará con las lecturas del robot real en la postura 
 | J4 | Giro de la ventosa alrededor del eje vertical | Pendiente |
 
 ## 3. Movimiento Manuales
+
+EPSON RC+ 7.0 permite realizar movimientos manuales del manipulador mediante la herramienta **Jog & Teach**, disponible dentro de Robot Manager. Esta herramienta facilita el posicionamiento del efector final, la exploración del espacio de trabajo y el registro de puntos que posteriormente pueden ser utilizados en las rutinas programadas.
+
+### 3.1. Configuración inicial
+
+Para realizar movimientos manuales del manipulador se debe seguir el siguiente procedimiento:
+
+1. Establecer la comunicación entre EPSON RC+ 7.0 y el controlador del robot, o seleccionar el controlador virtual si se trabaja en simulación.
+2. Acceder a `Tools > Robot Manager`, o presionar la tecla `F6`.
+3. En la pestaña `Control Panel`, verificar las condiciones de seguridad y habilitar los motores mediante `Motor On`.
+4. Seleccionar la pestaña `Jog & Teach`.
+5. En el apartado `Jogging`, seleccionar el modo de movimiento, la velocidad y la distancia de desplazamiento.
+6. Utilizar los pulsadores direccionales de la interfaz para posicionar el manipulador.
+
+### 3.2. Movimiento por articulaciones (Joint)
+
+En el modo **Joint**, cada articulación del manipulador puede desplazarse de manera independiente. Para acceder a este modo, se selecciona la opción `Joint` en el menú desplegable `Mode` de Jog & Teach.
+
+Los pulsadores disponibles corresponden a las cuatro articulaciones del robot:
+
+| Articulación | Pulsadores | Tipo de movimiento | Descripción |
+|---|---|---|---|
+| J1 | J1+ / J1− | Rotacional | Rotación del primer brazo respecto a la base. |
+| J2 | J2+ / J2− | Rotacional | Rotación del segundo brazo respecto al primero. |
+| J3 | J3+ / J3− | Prismático | Desplazamiento vertical del efector final. |
+| J4 | J4+ / J4− | Rotacional | Rotación del eje de la herramienta. |
+
+Este modo resulta especialmente útil para modificar la configuración articular, realizar ajustes individuales y posicionar el robot en configuraciones específicas, como la posición Home.
+
+
+### 3.3. Movimiento cartesiano (World)
+
+Al seleccionar el modo **World**, los movimientos se realizan con respecto al sistema de coordenadas cartesiano de referencia. Para trabajar respecto a la base del robot se selecciona el sistema Local 0.
+
+A diferencia del modo articular, el usuario establece directamente la dirección de desplazamiento del efector final y el controlador determina los movimientos articulares necesarios para alcanzar la posición solicitada.
+
+| Pulsadores | Movimiento | Unidad |
+|---|---|---|
+| X+ / X− | Traslación sobre el eje X. | mm |
+| Y+ / Y− | Traslación sobre el eje Y. | mm |
+| Z+ / Z− | Traslación vertical sobre el eje Z. | mm |
+| U+ / U− | Rotación de la herramienta alrededor del eje Z. | ° |
+
+Debido a la configuración cinemática SCARA del EPSON T3-401S, únicamente es posible controlar tres traslaciones y una rotación. Por esta razón, no se encuentran disponibles los movimientos independientes V y W, correspondientes a las rotaciones alrededor de los ejes Y y X, respectivamente.
+
+
+### 3.4. Otros sistemas de referencia
+
+Además de los modos Joint y World, EPSON RC+ 7.0 permite seleccionar otros sistemas de referencia para realizar movimientos manuales.
+
+| Modo | Descripción |
+|---|---|
+| World | Movimiento cartesiano respecto al sistema de referencia seleccionado. |
+| Joint | Movimiento independiente de cada articulación. |
+| Tool | Movimiento respecto al sistema de coordenadas asociado a la herramienta. |
+| Local | Movimiento respecto a un sistema de coordenadas definido por el usuario. |
+| ECP | Movimiento respecto a un punto de control externo, cuando se dispone de esta opción. |
+
+La selección del sistema de referencia depende de la aplicación y de la dirección en la que se desea desplazar el efector final.
+
+### 3.5. Desplazamiento y registro de puntos
+
+Los movimientos manuales pueden realizarse mediante desplazamientos discretos o continuos, seleccionando alguna de las opciones disponibles en `Jog Distance`.
+
+| Modo | Desplazamiento predeterminado |
+|---|---|
+| Short | 0,1 mm o 0,1°. |
+| Medium | 1 mm o 1°. |
+| Long | 10 mm o 10°. |
+| Continuous | Movimiento continuo mientras se mantiene presionado el pulsador. |
+
+Los pulsadores de movimiento se accionan mediante el mouse. En los modos discretos, cada pulsación genera un desplazamiento definido, mientras que en el modo continuo el movimiento se mantiene mientras se acciona el pulsador. Una vez alcanzada la posición deseada, se puede registrar mediante la opción `Teach`, asignándole un número y una etiqueta para su posterior identificación dentro del programa.
+
+Durante el desarrollo del laboratorio, esta herramienta permitió definir experimentalmente los puntos de referencia de la cubeta de huevos, denominados `Origen`, `PuntoX` y `PuntoY`, empleados posteriormente en la función `Pallet` para generar las 30 posiciones de trabajo del manipulador.
+
 ## 4. Niveles de Velocidad
 
 Epson RC+ 7.0 permite modificar la velocidad de los movimientos manuales del manipulador mediante el Administrador de robot (`Robot Manager`). Esta configuración facilita tanto los desplazamientos generales dentro del espacio de trabajo como el ajuste preciso de la posición del efector final.
