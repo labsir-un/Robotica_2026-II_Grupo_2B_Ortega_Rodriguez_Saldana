@@ -46,6 +46,7 @@ La siguiente tabla se completará con las lecturas del robot real en la postura 
 
 ## 3. Movimiento Manuales
 ![Manipulador EPSON](images/Manipulador_EPSON.jpeg)
+<img src="images/Manipulador_EPSON.jpeg" alt="Descripción" width="300">
 
 EPSON RC+ 7.0 permite realizar movimientos manuales del manipulador mediante la herramienta **Jog & Teach**, disponible dentro de Robot Manager. Esta herramienta facilita el posicionamiento del efector final, la exploración del espacio de trabajo y el registro de puntos que posteriormente pueden ser utilizados en las rutinas programadas.
 
