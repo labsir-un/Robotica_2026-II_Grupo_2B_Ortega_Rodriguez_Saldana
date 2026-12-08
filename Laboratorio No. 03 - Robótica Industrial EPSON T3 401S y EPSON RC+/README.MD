@@ -212,6 +212,72 @@ Con la conexión establecida, la opción `Build` compila el programa en SPEL+ y 
 4. **Accionamiento de la ventosa.** En el punto de recogida, el programa activa `DO_09` para sujetar el huevo. Tras transportarlo a la casilla de destino, desactiva la salida para liberarlo y retira la herramienta antes del siguiente movimiento.
 
 ## 6. Cuadro Comparativo - Entornos de Programación
+
+<img src="images/logos.png" alt="Logos" width="700">
+
+Durante el desarrollo de los laboratorios de robótica se utilizaron diferentes herramientas de simulación, programación y control de manipuladores. Aunque estas comparten funcionalidades como la creación de estaciones de trabajo, definición de trayectorias y programación de movimientos, cada una presenta características particulares asociadas a su propósito y al fabricante del robot.
+
+### 6.1. EPSON RC+ 7.0
+
+EPSON RC+ 7.0 es un entorno de desarrollo especializado en la programación, configuración y operación de manipuladores industriales EPSON. Utiliza el lenguaje de programación SPEL+, mediante el cual es posible implementar movimientos, estructuras de control, manejo de variables y comunicación con dispositivos externos mediante entradas y salidas digitales.
+
+Una de sus principales ventajas es la integración directa entre el entorno de programación, el simulador y el controlador del manipulador. Adicionalmente, dispone de herramientas específicas para aplicaciones industriales, como la función `Pallet`, que permite generar conjuntos de posiciones organizadas a partir de puntos de referencia.
+
+### 6.2. RoboDK
+
+RoboDK es una herramienta de simulación y programación fuera de línea orientada a manipuladores industriales de diferentes fabricantes. Su principal característica es la versatilidad para trabajar con distintos modelos de robots desde un mismo entorno de desarrollo.
+
+Mediante su API es posible integrar lenguajes de programación como Python, facilitando la generación automatizada de trayectorias, el procesamiento de información y la implementación de algoritmos externos. Durante las prácticas anteriores, esta característica permitió generar trayectorias mediante expresiones matemáticas y funciones programadas en Python, sin necesidad de definir manualmente cada punto del recorrido.
+
+### 6.3. RobotStudio
+
+RobotStudio es una herramienta desarrollada por ABB para la simulación, programación y configuración de estaciones robóticas. Utiliza el lenguaje RAPID y dispone de controladores virtuales que permiten reproducir el funcionamiento del software de control empleado por los manipuladores ABB.
+
+Se destaca por sus capacidades de modelado y simulación de estaciones industriales, programación de trayectorias, integración de periféricos y verificación de programas antes de su implementación física. Su principal limitación frente a RoboDK es que las funcionalidades de programación y control nativo se encuentran orientadas principalmente al ecosistema de manipuladores ABB.
+
+### 6.4. Cuadro comparativo
+
+| Característica | EPSON RC+ 7.0 | RoboDK | RobotStudio |
+|---|---|---|---|
+| Fabricante | EPSON | RoboDK | ABB |
+| Compatibilidad | Manipuladores EPSON. | Manipuladores de múltiples fabricantes. | Principalmente manipuladores ABB. |
+| Lenguaje de programación | SPEL+ | API en Python, C#, C++, entre otros; generación de código nativo. | RAPID |
+| Simulación 3D | Sí | Sí | Sí |
+| Programación fuera de línea | Sí | Sí | Sí |
+| Controlador virtual | Propio de EPSON. | Simulación y generación de programas mediante postprocesadores. | Controlador virtual ABB. |
+| Conexión con el robot real | Directa con controladores EPSON compatibles. | Mediante drivers y métodos compatibles con cada controlador. | Directa con controladores ABB compatibles. |
+| Configuración de E/S | Integrada con el controlador EPSON. | Simulación y control según el controlador y driver. | Integrada con el controlador ABB. |
+| Generación de trayectorias | Comandos SPEL+ y funciones especializadas como Pallet. | Generación gráfica y mediante algoritmos externos. | Herramientas gráficas y programación RAPID. |
+| Principal ventaja | Integración entre programación y operación del robot EPSON. | Flexibilidad y compatibilidad con múltiples fabricantes. | Simulación detallada del sistema de control ABB. |
+| Principal limitación | Dependencia del ecosistema EPSON. | Dependencia de la compatibilidad de drivers y postprocesadores. | Dependencia del ecosistema ABB para el control nativo. |
+| Aplicaciones típicas | Manipulación, clasificación, ensamblaje y Pick and Place. | Mecanizado, trayectorias personalizadas, investigación y automatización. | Soldadura, ensamblaje, manipulación y diseño de celdas industriales. |
+
+### 6.5. Comparación de instrucciones de movimiento
+
+Aunque las tres herramientas utilizan diferentes lenguajes de programación, presentan instrucciones que permiten ejecutar movimientos con propósitos similares.
+
+| Tipo de movimiento | EPSON RC+ 7.0 | RoboDK (API Python) | RobotStudio (RAPID) |
+|---|---|---|---|
+| Punto a punto mediante interpolación articular | Go | MoveJ | MoveJ |
+| Interpolación lineal | Move | MoveL | MoveL |
+| Interpolación circular | Arc / Arc3 | MoveC | MoveC |
+| Movimiento de aproximación, traslado y descenso | Jump | Secuencia de MoveJ y MoveL. | Secuencia de MoveJ y MoveL. |
+| Generación de posiciones de una matriz | Pallet | Algoritmos y arreglos de posiciones. | Arreglos, ciclos y transformaciones de posiciones. |
+
+Estas instrucciones presentan equivalencias funcionales, aunque los perfiles de movimiento, parámetros de velocidad y estrategias de interpolación dependen del controlador de cada manipulador.
+
+Para el caso particular de la manipulación de huevos, el comando `Jump` resulta conveniente debido a que permite retirar verticalmente la herramienta, trasladarla hasta la posición de destino y posteriormente descender, reduciendo la posibilidad de interferencia con la cubeta y los demás objetos.
+
+### 6.6. Análisis a partir de la experiencia en los laboratorios
+
+Desde la experiencia adquirida durante las prácticas, RoboDK representa una herramienta versátil para la experimentación y el desarrollo de algoritmos de generación de trayectorias, especialmente cuando se requiere trabajar con manipuladores de diferentes fabricantes.
+
+Por otra parte, RobotStudio ofrece un entorno especializado para el diseño y la validación de estaciones industriales ABB, permitiendo aproximar el comportamiento de la simulación al funcionamiento del controlador real.
+
+Finalmente, EPSON RC+ 7.0 proporciona una integración directa entre la programación y la operación del manipulador EPSON. Sus herramientas de enseñanza de puntos, control de entradas y salidas y generación de matrices de posiciones resultan particularmente útiles para aplicaciones repetitivas de manipulación.
+
+Por lo tanto, la selección de una herramienta no depende únicamente de sus capacidades de simulación, sino también del tipo de aplicación, del fabricante del manipulador y del nivel de integración requerido con el sistema físico.
+
 ## 7. Configuración de Entradas y Salidas Digitales
 
 EPSON RC+ 7.0 permite configurar y supervisar las entradas y salidas digitales del controlador del manipulador. Estas señales permiten establecer una comunicación entre el robot y dispositivos externos, como sensores, electroválvulas y actuadores.
