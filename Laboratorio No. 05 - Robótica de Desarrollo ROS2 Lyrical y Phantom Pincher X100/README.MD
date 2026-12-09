@@ -3,7 +3,7 @@
 
 Para observar el resultado final del laboratorio y su implementación en el robot real, lo invitamos a visitar el siguiente link:
 
-##Actividad 2. Identificación de motores y articulaciones
+## Actividad 2. Identificación de motores y articulaciones
 
 El robot dispone de cuatro articulaciones rotacionales que determinan la configuración del brazo y un quinto actuador encargado de la apertura y cierre de la pinza.
 
