@@ -39,10 +39,10 @@ La siguiente tabla se completará con las lecturas del robot real en la postura 
 
 | Articulación | Movimiento | Posición Home (pulsos de encoder) |
 |---|---|---:|
-| J1 | Giro del primer brazo respecto a la base | Pendiente |
-| J2 | Giro del segundo brazo respecto al primero | Pendiente |
-| J3 | Desplazamiento vertical de la ventosa | Pendiente |
-| J4 | Giro de la ventosa alrededor del eje vertical | Pendiente |
+| J1 | Giro del primer brazo respecto a la base | 204800 |
+| J2 | Giro del segundo brazo respecto al primero | 0 |
+| J3 | Desplazamiento vertical de la ventosa | 0  |
+| J4 | Giro de la ventosa alrededor del eje vertical | 0 |
 
 ## 3. Movimiento Manuales
 <img src="images/Manipulador_EPSON.jpeg" alt="Descripción" width="600">
