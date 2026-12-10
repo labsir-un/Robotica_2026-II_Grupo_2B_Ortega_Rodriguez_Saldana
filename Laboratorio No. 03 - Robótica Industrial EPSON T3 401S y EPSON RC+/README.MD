@@ -347,9 +347,10 @@ Al comienzo de la rutina se establece la salida `DO_09` en estado inactivo. Post
 ## 8. Diagrama de Flujo: Rutina de Movimiento
 ![Diagrama de Flujo](images/RutinaScara.png)
 
-##9. Plano de planta 
-<img src="images/plano2.png" alt="Plano2" width="700">
+##  9. Plano de planta 
+<img src="images/plano2.png" alt="Plano2" width="700"  class="centrada">
 <img src="images/plano1.png" alt="Plano1" width="700">
+
 Las coordenadas de ubicación de los puntos tuvieron que ser modificadas durante el ejercicio de práctica con el robot, debido a que la cubeta no se encontraba en una posición estandarizada, por lo tanto, las dimensiones indicadas en el plano son medidas preeliminares de los puntos de Origen, PuntoX y PuntoY que se definieron para la simulación y ejecución de la rutina. 
 
 ## 10. Código de Rutina
