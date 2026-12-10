@@ -347,7 +347,12 @@ Al comienzo de la rutina se establece la salida `DO_09` en estado inactivo. Post
 ## 8. Diagrama de Flujo: Rutina de Movimiento
 ![Diagrama de Flujo](images/RutinaScara.png)
 
-## 9. Código de Rutina
+##9. Plano de planta 
+<img src="images/plano2.png" alt="Plano2" width="700">
+<img src="images/plano1.png" alt="Plano1" width="700">
+Las coordenadas de ubicación de los puntos tuvieron que ser modificadas durante el ejercicio de práctica con el robot, debido a que la cubeta no se encontraba en una posición estandarizada, por lo tanto, las dimensiones indicadas en el plano son medidas preeliminares de los puntos de Origen, PuntoX y PuntoY que se definieron para la simulación y ejecución de la rutina. 
+
+## 10. Código de Rutina
 
 La rutina fue desarrollada en el lenguaje **SPEL+**, propio del entorno de programación EPSON RC+ 7.0. El código se organizó en tres funciones principales, con el propósito de facilitar su comprensión, evitar la repetición de instrucciones y permitir la ejecución ordenada de los movimientos del manipulador.
 
