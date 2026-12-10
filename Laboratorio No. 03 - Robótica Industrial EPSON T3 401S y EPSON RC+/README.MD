@@ -346,9 +346,8 @@ Al comienzo de la rutina se establece la salida `DO_09` en estado inactivo. Post
 
 ## 8. Diagrama de Flujo: Rutina de Movimiento
 ![Diagrama de Flujo](images/RutinaScara.png)
-## 9. Plano de Planta
 
-## 10. Código de Rutina
+## 9. Código de Rutina
 
 La rutina fue desarrollada en el lenguaje **SPEL+**, propio del entorno de programación EPSON RC+ 7.0. El código se organizó en tres funciones principales, con el propósito de facilitar su comprensión, evitar la repetición de instrucciones y permitir la ejecución ordenada de los movimientos del manipulador.
 
