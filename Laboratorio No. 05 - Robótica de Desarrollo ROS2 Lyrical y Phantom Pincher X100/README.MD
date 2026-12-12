@@ -90,15 +90,14 @@ Para facilitar la identificación de las dimensiones, se ubicó el manipulador e
 
 Las dimensiones obtenidas experimentalmente se presentan en la siguiente tabla. La interpretación geométrica de cada medida se establece preliminarmente a partir del esquema registrado durante la práctica.
 
-| Símbolo | Descripción | Longitud [mm] | Longitud [m] |
-| :---: | :--- | ---: | ---: |
-| $h_b$ | Altura del soporte inferior de la base | 48.54 | 0.04854 |
-| $L_0$ | Distancia desde la referencia de la base hasta el eje del hombro | 81.23 | 0.08123 |
-| $L_1$ | Distancia entre los ejes del hombro y el codo | 104.74 | 0.10474 |
-| $L_2$ | Distancia entre los ejes del codo y la muñeca | 104.50 | 0.10450 |
-| $L_3$ | Distancia desde el eje de la muñeca hasta la base de la pinza | 73.54 | 0.07354 |
-| $W_e$ | Ancho exterior de la pinza | 79.64 | 0.07964 |
-| $W_i$ | Abertura interior de la pinza | 40.39 | 0.04039 |
+| Símbolo | Descripción | Longitud [mm] |
+| :---: | :--- | ---: |
+| $L_1$ | Distancia desde la referencia de la base hasta el eje del hombro | 129.77 |
+| $L_2$ | Distancia entre los ejes del hombro y el codo | 104.74 |
+| $L_3$ | Distancia entre los ejes del codo y la muñeca | 104.50 | 
+| $L_4$ | Distancia desde el eje de la muñeca hasta la base de la pinza | 73.54 |
+| $W_e$ | Ancho total de la pinza | 79.64 |
+| $W_i$ | Abertura interior de la pinza | 40.39 |
 
 **Tabla 2.** Dimensiones experimentales del manipulador Phantom X Pincher X100.
 
