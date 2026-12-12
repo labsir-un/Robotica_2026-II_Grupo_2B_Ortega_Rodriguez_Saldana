@@ -1,6 +1,6 @@
 ### Laboratorio 3.
 
-Para observar el resultado final del laboratorio y su implementación en el robot real, lo invitamos a visitar el siguiente link:
+Para observar el resultado final del laboratorio y su implementación en el robot real, lo invitamos a visitar el siguiente link: [LabSIR UNAL](https://youtu.be/1m9_xxO0AkY)
 
 ## 1. Cuadro Comparativo Robots
 
