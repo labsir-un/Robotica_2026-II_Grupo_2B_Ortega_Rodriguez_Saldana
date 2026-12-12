@@ -91,7 +91,7 @@ Para facilitar la identificación de las dimensiones, se ubicó el manipulador e
 Las dimensiones obtenidas experimentalmente se presentan en la siguiente tabla. La interpretación geométrica de cada medida se establece preliminarmente a partir del esquema registrado durante la práctica.
 
 | Identificador | Descripción preliminar | Longitud [mm] |
-| :---: | :--- | ---: | ---: |
+| :---: | :--- | ---: |
 | M1 | Altura parcial del conjunto de la base. | 35.22 |
 | M2 | Altura del soporte inferior. | 48.54 |
 | M3 | Tramo inferior hasta la articulación del hombro. | 44.17 |
