@@ -23,7 +23,7 @@ Antes de realizar los movimientos del manipulador, se establece el siguiente pro
 
 Durante la operación del manipulador es necesario garantizar que los movimientos respeten los límites articulares, evitando posibles colisiones, esfuerzos mecánicos excesivos y desplazamientos bruscos.
 
-  <img src="./images/robot.png" alt="actividad1" width="700" />
+  <img src="./images/robot.jpeg" alt="actividad1" width="700" />
 
 
 ## Actividad 2. Identificación de motores y articulaciones
