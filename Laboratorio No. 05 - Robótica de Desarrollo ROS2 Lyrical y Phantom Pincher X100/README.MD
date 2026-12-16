@@ -1233,118 +1233,163 @@ Las diferencias entre las poses deseadas y estimadas pueden estar asociadas con 
 Asimismo, pequeños errores angulares pueden amplificarse en el espacio cartesiano debido a las dimensiones geométricas del manipulador.
 
 Debe considerarse que la confirmación del objetivo se realiza en el espacio articular y que las posiciones cartesianas se estiman mediante el modelo cinemático. Por lo tanto, los resultados no constituyen una medición cartesiana independiente de la precisión absoluta del robot.
- 
-## Actividad 13. Enseñanza y repetición de poses
 
-Se desarrolló un programa de enseñanza y repetición de poses con el objetivo de lmacenar configuraciones articulares previamente alcanzadas por el manipulador y reproducirlas posteriormente de manera individual o secuencial.
+## Actividad 13. Enseñanza y reproducción secuencial de poses (Teach and Repeat)
 
-### Enseñanza de poses
+Se desarrolló una aplicación mediante Python y ROS 2 que permite enseñar, almacenar y reproducir configuraciones articulares del manipulador Phantom X Pincher X100, implementando el principio de programación por enseñanza y repetición (Teach and Repeat).
 
-El procedimiento consiste en posicionar el manipulador en una configuración deseada, consultar las posiciones angulares reportadas por los actuadores y almacenar dicha configuración bajo un nombre asignado por el usuario.
+El sistema permite posicionar el manipulador mediante la interfaz de control articular, registrar las posiciones alcanzadas y ejecutar posteriormente una secuencia automática de movimientos sin necesidad de introducir manualmente los valores angulares.
 
-Cada pose se representa mediante el vector articular:
+### Enseñanza y almacenamiento de poses
+
+Cada pose se representa mediante un vector de cinco posiciones articulares:
 
 $$
-q_i=[q_1,q_2,q_3,q_4,q_5]_i
+\mathbf{q}=[q_1,q_2,q_3,q_4,q_5]^T
 $$
 
-Las configuraciones se almacenan en un archivo YAML, permitiendo conservarlas incluso después de finalizar el programa.
+Donde las variables corresponden a la base, hombro, codo, muñeca y pinza, respectivamente.
 
-Antes de guardar una pose se realizan dos lecturas articulares separadas por 0.4 segundos, verificando que la variación máxima entre ellas no supere los 0.6°.
+El procedimiento de enseñanza consiste en:
+
+1. Posicionar el manipulador mediante la interfaz de control articular.
+2. Consultar las posiciones articulares actuales.
+3. Asignar un nombre a la pose.
+4. Verificar que el manipulador se encuentra en reposo.
+5. Almacenar la configuración en un archivo YAML.
+6. Repetir el procedimiento para las demás poses.
+
+Las configuraciones almacenadas pueden recuperarse en posteriores ejecuciones del programa.
 
 ### Interfaz de usuario
 
-El programa dispone de un menú interactivo con las siguientes funcionalidades:
+Se implementó un menú interactivo desde la terminal que proporciona las siguientes funcionalidades:
 
-| Opción | Función |
-|---|---|
-| 1 | Consultar posición actual |
-| 2 | Guardar pose actual |
-| 3 | Mostrar poses almacenadas |
+| Opción | Funcionalidad |
+| :---: | :--- |
+| 1 | Consultar la posición articular actual |
+| 2 | Guardar una nueva pose |
+| 3 | Mostrar las poses almacenadas |
 | 4 | Ejecutar una pose individual |
-| 5 | Reproducir todas las poses |
+| 5 | Reproducir todas las poses secuencialmente |
 | 6 | Modificar el tiempo de transición |
 | 7 | Eliminar una pose |
 | 8 | Eliminar todas las poses |
-| 9 | Salir del programa |
+| 9 | Finalizar el programa |
 
-### Generación de trayectorias
+### Planificación del movimiento articular
 
-Para reproducir las poses almacenadas se utiliza la interpolación articular quíntica desarrollada en la Actividad 9:
-
-$$
-q(t)=q_i+(q_f-q_i)(10u^3-15u^4+6u^5)
-$$
-
-Donde:
+Para realizar la transición entre dos configuraciones articulares se calcula el desplazamiento angular requerido por cada articulación:
 
 $$
-u=\frac{t}{T}
+\Delta q_i=|q_{i,f}-q_{i,0}|
 $$
 
-Este método permite generar referencias articulares suaves entre las configuraciones enseñadas.
+A partir del tiempo de transición seleccionado se determina la velocidad articular correspondiente:
 
-### Parámetros de control
+$$
+\omega_i=\frac{\Delta q_i}{T}
+$$
+
+Cuando alguna articulación requiere una velocidad superior al límite configurado, el programa aumenta automáticamente el tiempo de transición.
+
+De esta manera, se busca coordinar la llegada de las articulaciones a la configuración objetivo, aprovechando el control interno de posición y velocidad de los servomotores DYNAMIXEL.
+
+### Parámetros de funcionamiento
 
 | Parámetro | Valor |
-|---|---:|
-| Tiempo de transición predeterminado | 8 s |
-| Tiempo mínimo de transición | 3 s |
-| Frecuencia nominal de actualización | 10 Hz |
-| Tolerancia articular final | 1° |
-| Error máximo de seguimiento | 5° |
-| Desplazamiento máximo por transición | 30° |
-| Velocidad máxima de referencia | 12°/s |
-| Lecturas consecutivas para confirmar una pose | 5 |
+| :--- | :---: |
+| Tiempo de transición predeterminado | 5 s |
+| Tiempo mínimo solicitado | 3 s |
+| Velocidad máxima en el robot físico | 12°/s |
+| Velocidad máxima en simulación | 35°/s |
+| Tolerancia de posicionamiento articular | 2° |
+| Tiempo adicional de espera | 5 s |
+| Margen de velocidad | 95 % |
 
-Durante la reproducción, el programa verifica el cumplimiento de los límites articulares y supervisa el error de seguimiento. También permite cancelar la secuencia mediante la tecla Q.
+### Implementación mediante ROS 2
+
+El programa establece comunicación con el controlador del manipulador mediante los siguientes tópicos:
+
+| Tópico | Funcionalidad |
+| :--- | :--- |
+| `/pincher/joint_states_raw` | Recepción de las posiciones articulares actuales |
+| `/pincher/teach_command` | Envío de posiciones objetivo y velocidades articulares |
+| `/pincher/teach_ack` | Confirmación de recepción y aceptación de comandos |
+
+Adicionalmente, el programa consulta los parámetros del controlador para identificar automáticamente si se está trabajando con el manipulador físico o en simulación.
+
+### Supervisión y validación del movimiento
+
+Durante la reproducción de las poses se supervisa continuamente la diferencia entre las posiciones articulares deseadas y las medidas:
+
+$$
+e_i=|q_{i,d}-q_{i,m}|
+$$
+
+El error máximo de posicionamiento se determina mediante:
+
+$$
+e_{\max}=\max(e_1,e_2,e_3,e_4,e_5)
+$$
+
+Una configuración se considera alcanzada cuando el error máximo es inferior o igual a 2° durante cinco lecturas consecutivas y se ha completado el tiempo de transición planificado.
+
+El programa también incorpora verificaciones de límites articulares, retroalimentación, progreso del movimiento y detención voluntaria mediante la tecla `Q`.
 
 ### Diagrama de flujo
 
 ```mermaid
 flowchart TD
-    A[Inicio] --> B[Consultar posición articular]
-    B --> C[Menú principal]
-    C --> D[Enseñar pose]
-    C --> E[Reproducir poses]
-    D --> F[Verificar estabilidad]
-    F --> G[Asignar nombre y almacenar en YAML]
-    G --> C
-    E --> H[Cargar configuraciones]
-    H --> I[Validar transiciones]
-    I --> J[Generar trayectoria quíntica]
-    J --> K[Ejecutar movimiento]
-    K --> L[Verificar posición final]
-    L --> M[Registrar resultados en CSV]
-    M --> N{¿Hay más poses?}
-    N -- Sí --> J
-    N -- No --> C
+    A[Inicio] --> B[Inicializar ROS 2]
+    B --> C[Consultar posiciones articulares]
+    C --> D[Menú interactivo]
+    D --> E[Enseñar pose]
+    E --> F[Almacenar configuración en YAML]
+    F --> D
+    D --> G[Reproducir secuencia]
+    G --> H[Planificar tiempo y velocidades]
+    H --> I[Validar y confirmar ejecución]
+    I --> J[Enviar configuración objetivo]
+    J --> K[Supervisar movimiento]
+    K --> L{¿Pose alcanzada?}
+    L -- No --> M[Detener secuencia y solicitar retención]
+    L -- Sí --> N[Registrar resultados]
+    N --> O{¿Existen más poses?}
+    O -- Sí --> H
+    O -- No --> D
+    M --> D
+    D --> P[Finalizar programa]
 ```
 
 ### Código implementado
 
-- [Programa de enseñanza y repetición de poses](Actividad_13/actividad_13.py)
+- [Código de enseñanza y reproducción de poses](Actividad_13/actividad_13.py)
 
-### Almacenamiento de información
+Para iniciar la aplicación, con el controlador ROS 2 correspondiente previamente iniciado, se ejecuta:
 
-El programa genera dos archivos para conservar las poses y registrar los resultados:
+```bash
+python3 Actividad_13/actividad_13.py
+```
 
-| Archivo | Descripción |
-|---|---|
-| `poses_actividad_13.yaml` | Nombres y configuraciones articulares almacenadas |
-| `resultados_actividad_13.csv` | Referencias articulares, posiciones reportadas, errores y confirmación de cada movimiento |
+El programa genera los siguientes archivos:
+
+- `poses_actividad_13.yaml`: almacenamiento de las configuraciones articulares enseñadas.
+- `resultados_actividad_13_v2.csv`: registro de posiciones deseadas, posiciones medidas, errores articulares, tiempos de ejecución y confirmación de las poses.
 
 ### Evidencia experimental
 
-- [Ver video de ejecución de poses secuenciales](https://drive.google.com/file/d/16hH8gpBMndPhnZaZyrMR0ExooaOt2L3Z/view?usp=sharing)
+En el siguiente video se presenta la reproducción automática de una secuencia de poses previamente enseñadas al manipulador físico Phantom X Pincher X100.
 
-### Análisis
+- [Ver video de ejecución secuencial de poses](https://drive.google.com/file/d/16hH8gpBMndPhnZaZyrMR0ExooaOt2L3Z/view?usp=sharing)
 
-El método de enseñanza y repetición permite transformar configuraciones articulares previamente alcanzadas en rutinas reutilizables, facilitando la programación de secuencias sin necesidad de introducir manualmente todas las variables articulares.
+### Análisis de resultados
 
-Esta funcionalidad es similar al procedimiento de enseñanza de puntos empleado mediante los Teach Pendant de robots industriales.
+La implementación del método Teach and Repeat permite simplificar la programación del manipulador mediante la enseñanza directa de configuraciones articulares y su posterior reproducción automática.
 
-La incorporación de interpolación quíntica y retroalimentación articular permite supervisar las transiciones entre las configuraciones almacenadas.
+El almacenamiento de las poses en un archivo YAML permite reutilizar las secuencias de movimiento, mientras que la planificación de velocidades y la supervisión de los errores articulares permiten verificar el cumplimiento de las configuraciones objetivo.
+
+Esta metodología constituye una aproximación a los sistemas de programación por enseñanza utilizados en manipuladores industriales, en los cuales se registran posiciones de trabajo para su posterior ejecución repetitiva.
 ## Actividad 14. Trazado de figuras geométricas
 
 Se desarrolló una rutina de generación y seguimiento de trayectorias cartesianas integrando los conceptos de interpolación quíntica, cinemática directa y cinemática inversa estudiados en las actividades anteriores.
@@ -1708,7 +1753,10 @@ python3 Actividad_15/coreografia_pedro.py --probar
 
 ### Evidencia experimental
 
+En el siguiente video se presenta la ejecución de la coreografía del manipulador físico, mediante movimientos articulares coordinados y sincronizados con la música.
+
 - [Ver video de funcionamiento de la coreografía](https://drive.google.com/file/d/1hAZz-Waw5WBRj5BXb9lqKhkHp7jtGzi2/view?usp=sharing)
+
 ### Análisis de resultados
 
 La rutina desarrollada permite coordinar las cinco articulaciones del manipulador a partir de una referencia temporal común, utilizando el ritmo musical como variable de sincronización.
