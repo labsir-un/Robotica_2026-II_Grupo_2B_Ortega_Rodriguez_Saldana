@@ -1233,7 +1233,118 @@ Las diferencias entre las poses deseadas y estimadas pueden estar asociadas con 
 Asimismo, pequeños errores angulares pueden amplificarse en el espacio cartesiano debido a las dimensiones geométricas del manipulador.
 
 Debe considerarse que la confirmación del objetivo se realiza en el espacio articular y que las posiciones cartesianas se estiman mediante el modelo cinemático. Por lo tanto, los resultados no constituyen una medición cartesiana independiente de la precisión absoluta del robot.
+ 
+## Actividad 13. Enseñanza y repetición de poses
 
+Se desarrolló un programa de enseñanza y repetición de poses con el objetivo de lmacenar configuraciones articulares previamente alcanzadas por el manipulador y reproducirlas posteriormente de manera individual o secuencial.
+
+### Enseñanza de poses
+
+El procedimiento consiste en posicionar el manipulador en una configuración deseada, consultar las posiciones angulares reportadas por los actuadores y almacenar dicha configuración bajo un nombre asignado por el usuario.
+
+Cada pose se representa mediante el vector articular:
+
+$$
+q_i=[q_1,q_2,q_3,q_4,q_5]_i
+$$
+
+Las configuraciones se almacenan en un archivo YAML, permitiendo conservarlas incluso después de finalizar el programa.
+
+Antes de guardar una pose se realizan dos lecturas articulares separadas por 0.4 segundos, verificando que la variación máxima entre ellas no supere los 0.6°.
+
+### Interfaz de usuario
+
+El programa dispone de un menú interactivo con las siguientes funcionalidades:
+
+| Opción | Función |
+|---|---|
+| 1 | Consultar posición actual |
+| 2 | Guardar pose actual |
+| 3 | Mostrar poses almacenadas |
+| 4 | Ejecutar una pose individual |
+| 5 | Reproducir todas las poses |
+| 6 | Modificar el tiempo de transición |
+| 7 | Eliminar una pose |
+| 8 | Eliminar todas las poses |
+| 9 | Salir del programa |
+
+### Generación de trayectorias
+
+Para reproducir las poses almacenadas se utiliza la interpolación articular quíntica desarrollada en la Actividad 9:
+
+$$
+q(t)=q_i+(q_f-q_i)(10u^3-15u^4+6u^5)
+$$
+
+Donde:
+
+$$
+u=\frac{t}{T}
+$$
+
+Este método permite generar referencias articulares suaves entre las configuraciones enseñadas.
+
+### Parámetros de control
+
+| Parámetro | Valor |
+|---|---:|
+| Tiempo de transición predeterminado | 8 s |
+| Tiempo mínimo de transición | 3 s |
+| Frecuencia nominal de actualización | 10 Hz |
+| Tolerancia articular final | 1° |
+| Error máximo de seguimiento | 5° |
+| Desplazamiento máximo por transición | 30° |
+| Velocidad máxima de referencia | 12°/s |
+| Lecturas consecutivas para confirmar una pose | 5 |
+
+Durante la reproducción, el programa verifica el cumplimiento de los límites articulares y supervisa el error de seguimiento. También permite cancelar la secuencia mediante la tecla Q.
+
+### Diagrama de flujo
+
+```mermaid
+flowchart TD
+    A[Inicio] --> B[Consultar posición articular]
+    B --> C[Menú principal]
+    C --> D[Enseñar pose]
+    C --> E[Reproducir poses]
+    D --> F[Verificar estabilidad]
+    F --> G[Asignar nombre y almacenar en YAML]
+    G --> C
+    E --> H[Cargar configuraciones]
+    H --> I[Validar transiciones]
+    I --> J[Generar trayectoria quíntica]
+    J --> K[Ejecutar movimiento]
+    K --> L[Verificar posición final]
+    L --> M[Registrar resultados en CSV]
+    M --> N{¿Hay más poses?}
+    N -- Sí --> J
+    N -- No --> C
+```
+
+### Código implementado
+
+- [Programa de enseñanza y repetición de poses](Actividad_13/actividad_13.py)
+
+### Almacenamiento de información
+
+El programa genera dos archivos para conservar las poses y registrar los resultados:
+
+| Archivo | Descripción |
+|---|---|
+| `poses_actividad_13.yaml` | Nombres y configuraciones articulares almacenadas |
+| `resultados_actividad_13.csv` | Referencias articulares, posiciones reportadas, errores y confirmación de cada movimiento |
+
+### Evidencia experimental
+
+<!-- Insertar video de la enseñanza y reproducción de poses -->
+
+### Análisis
+
+El método de enseñanza y repetición permite transformar configuraciones articulares previamente alcanzadas en rutinas reutilizables, facilitando la programación de secuencias sin necesidad de introducir manualmente todas las variables articulares.
+
+Esta funcionalidad es similar al procedimiento de enseñanza de puntos empleado mediante los Teach Pendant de robots industriales.
+
+La incorporación de interpolación quíntica y retroalimentación articular permite supervisar las transiciones entre las configuraciones almacenadas.
 ## Actividad 14. Trazado de figuras geométricas
 
 Se desarrolló una rutina de generación y seguimiento de trayectorias cartesianas integrando los conceptos de interpolación quíntica, cinemática directa y cinemática inversa estudiados en las actividades anteriores.
