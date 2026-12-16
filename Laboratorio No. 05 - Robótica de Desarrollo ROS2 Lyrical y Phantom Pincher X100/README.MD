@@ -1234,6 +1234,14 @@ Asimismo, pequeños errores angulares pueden amplificarse en el espacio cartesia
 
 Debe considerarse que la confirmación del objetivo se realiza en el espacio articular y que las posiciones cartesianas se estiman mediante el modelo cinemático. Por lo tanto, los resultados no constituyen una medición cartesiana independiente de la precisión absoluta del robot.
 
+## Actividad 13. Enseñanza y repetición de poses
+
+### Evidencia experimental
+
+En el siguiente video se observa la ejecución secuencial de las poses programadas en el manipulador físico Phantom X Pincher X100.
+
+- [Ver video de ejecución de poses secuenciales](https://drive.google.com/file/d/16hH8gpBMndPhnZaZyrMR0ExooaOt2L3Z/view?usp=sharing)
+
 ## Actividad 14. Trazado de figuras geométricas
 
 Se desarrolló una rutina de generación y seguimiento de trayectorias cartesianas integrando los conceptos de interpolación quíntica, cinemática directa y cinemática inversa estudiados en las actividades anteriores.
@@ -1597,7 +1605,9 @@ python3 Actividad_15/coreografia_pedro.py --probar
 
 ### Evidencia experimental
 
-<!-- Insertar video de la coreografía del manipulador -->
+En el siguiente video se presenta la ejecución de la coreografía del manipulador físico, mediante movimientos articulares coordinados y sincronizados con la música.
+
+- [Ver video de funcionamiento de la coreografía](https://drive.google.com/file/d/1hAZz-Waw5WBRj5BXb9lqKhkHp7jtGzi2/view?usp=sharing)
 
 ### Análisis de resultados
 
