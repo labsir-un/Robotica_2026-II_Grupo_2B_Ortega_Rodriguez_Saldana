@@ -1336,7 +1336,7 @@ El programa genera dos archivos para conservar las poses y registrar los resulta
 
 ### Evidencia experimental
 
-<!-- Insertar video de la enseñanza y reproducción de poses -->
+- [Ver video de ejecución de poses secuenciales](https://drive.google.com/file/d/16hH8gpBMndPhnZaZyrMR0ExooaOt2L3Z/view?usp=sharing)
 
 ### Análisis
 
@@ -1708,8 +1708,7 @@ python3 Actividad_15/coreografia_pedro.py --probar
 
 ### Evidencia experimental
 
-<!-- Insertar video de la coreografía del manipulador -->
-
+- [Ver video de funcionamiento de la coreografía](https://drive.google.com/file/d/1hAZz-Waw5WBRj5BXb9lqKhkHp7jtGzi2/view?usp=sharing)
 ### Análisis de resultados
 
 La rutina desarrollada permite coordinar las cinco articulaciones del manipulador a partir de una referencia temporal común, utilizando el ritmo musical como variable de sincronización.
